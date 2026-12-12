@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Treviya | Cart</title>
+
+    <link rel="icon" href="truck-fast-solid-full-colored.svg">
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Common CSS -->
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link rel="icon" type="image/svg+xml" href="/images/truck-fast-solid-full.svg">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3" href="/">
+            <i class="fa-solid fa-cart-shopping"></i> Treviya
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/product">Products</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/categories">Categories</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/offer">Offers</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/contact">Contact</a>
+                </li>
+
+                <li class="nav-item ms-3">
+
+                    <a href="/cart" class="btn btn-warning position-relative">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                        Cart
+
+                        <span id="cartCount"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+
+                            0
+
+                        </span>
+
+                    </a>
+
+                </li>
+
+                <% if(user){ %>
+
+<li class="nav-item dropdown ms-3">
+
+    <a class="btn btn-warning dropdown-toggle"
+       href="#"
+       data-bs-toggle="dropdown">
+
+        <i class="fa-solid fa-user"></i>
+
+        <%= user.name %>
+
+    </a>
+
+    <ul class="dropdown-menu">
+
+        <li>
+            <a class="dropdown-item" href="/logout">
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</li>
+
+<% } else { %>
+
+<li class="nav-item ms-3">
+
+    <a href="/login" class="btn btn-warning">
+
+        <i class="fa-solid fa-user"></i>
+
+        Login
+
+    </a>
+
+</li>
+
+<% } %>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ================= CART HEADER ================= -->
+
+<section class="py-5 bg-light">
+
+    <div class="container text-center">
+
+        <h1 class="fw-bold">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            Your Shopping Cart
+
+        </h1>
+
+        <p class="text-muted">
+
+            Review your selected products before checkout.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= CART ITEMS ================= -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div id="cartItems">
+
+            <!-- Products will appear here -->
+
+        </div>
+
+        <div class="card shadow-lg border-0 p-4 mt-4">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <h3>
+
+                    Total :
+
+                    ₹<span id="totalPrice">0</span>
+
+                </h3>
+
+                <button
+                    class="btn btn-danger"
+                    onclick="clearCart()">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Clear Cart
+
+                </button>
+
+            </div>
+
+            <hr>
+
+            <div class="text-end">
+
+                <a href="/checkout" class="btn btn-success btn-lg">
+                   Proceed to Checkout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-lg-4 mb-4">
+
+                <h3>Treviya</h3>
+
+                <p>
+
+                    Your trusted online shopping destination
+                    with premium products and secure shopping.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-2 mb-4">
+
+                <h5>Quick Links</h5>
+
+                <ul class="footer-links">
+
+                    <li><a href="homepage.ejs">Home</a></li>
+
+                    <li><a href="product.ejs">Products</a></li>
+
+                    <li><a href="categories.ejs">Categories</a></li>
+
+                    <li><a href="contact.ejs">Contact</a></li>
+
+                    <li class="nav-item ms-lg-3">
+                        <a href="#" class="btn btn-warning rounded-pill px-4">Login</a>
+                    </li>
+
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-3 mb-4">
+
+                <h5>Customer Support</h5>
+
+                <ul class="footer-links">
+
+                    <li><a href="#">FAQs</a></li>
+
+                    <li><a href="#">Privacy Policy</a></li>
+
+                    <li><a href="#">Return Policy</a></li>
+
+                    <li><a href="#">Terms & Conditions</a></li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-3 mb-4">
+
+                <h5>Follow Us</h5>
+
+                <div class="social-icons">
+
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+
+                    <a href="#"><i class="bi bi-linkedin"></i></a>
+
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+
+            <p class="mb-0">
+
+                © 2026 <strong>Treviya</strong>. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Cart JavaScript -->
+<script src="cart.js"></script>
+
+<script>
+    // ==========================
+// Treviya Shopping Cart
+// ==========================
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const cartItems = document.getElementById("cartItems");
+const totalPrice = document.getElementById("totalPrice");
+const cartCount = document.getElementById("cartCount");
+
+// Update Cart Badge
+function updateCartBadge() {
+
+    let count = 0;
+
+    cart.forEach(item => {
+        count += item.quantity;
+    });
+
+    cartCount.textContent = count;
+
+}
+
+// Save Cart
+function saveCart() {
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    loadCart();
+
+}
+
+// Load Cart
+function loadCart() {
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+
+    updateCartBadge();
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+
+        <div class="alert alert-info text-center">
+
+            <h3>Your cart is empty 🛒</h3>
+
+            <p>Looks like you haven't added any products yet.</p>
+
+            <a href="/product" class="btn btn-primary">
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+        `;
+
+        totalPrice.textContent = "0";
+
+        return;
+
+    }
+
+    cart.forEach((item, index) => {
+
+        total += item.price * item.quantity;
+
+        cartItems.innerHTML += `
+
+<div class="card shadow-sm mb-4">
+
+<div class="row g-0 align-items-center">
+
+<div class="col-md-3">
+
+<img src="${item.image}"
+
+class="img-fluid rounded-start"
+
+style="height:200px; width:100%; object-fit:cover;">
+
+</div>
+
+<div class="col-md-5">
+
+<div class="card-body">
+
+<h4>${item.name}</h4>
+
+<h5 class="text-primary">
+
+₹${item.price.toLocaleString()}
+
+</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-2 text-center">
+
+<div class="btn-group">
+
+<button
+
+class="btn btn-outline-secondary"
+
+onclick="decreaseQuantity(${index})">
+
+-
+
+</button>
+
+<button
+
+class="btn btn-light">
+
+${item.quantity}
+
+</button>
+
+<button
+
+class="btn btn-outline-secondary"
+
+onclick="increaseQuantity(${index})">
+
++
+
+</button>
+
+</div>
+
+</div>
+
+<div class="col-md-2 text-center">
+
+<button
+
+class="btn btn-danger"
+
+onclick="removeItem(${index})">
+
+<i class="fa-solid fa-trash"></i>
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+    });
+
+    totalPrice.textContent = total.toLocaleString();
+
+}
+
+// Increase Quantity
+function increaseQuantity(index) {
+
+    cart[index].quantity++;
+
+    saveCart();
+
+}
+
+// Decrease Quantity
+function decreaseQuantity(index) {
+
+    if (cart[index].quantity > 1) {
+
+        cart[index].quantity--;
+
+    } else {
+
+        cart.splice(index, 1);
+
+    }
+
+    saveCart();
+
+}
+
+// Remove Item
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    saveCart();
+
+}
+
+// Clear Cart
+function clearCart() {
+
+    if (confirm("Are you sure you want to clear your cart?")) {
+
+        cart = [];
+
+        saveCart();
+
+    }
+
+}
+
+// Load Cart on Page Open
+loadCart();
+</script>
+
+</body>
+
+</html>

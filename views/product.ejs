@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Treviya | Products</title>
+
+    <link rel="icon" type="image/png" href="truck-fast-solid-full-colored.svg">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link rel="icon" type="image/svg+xml" href="/images/truck-fast-solid-full.svg">
+    
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3" href="/">
+            <i class="fa-solid fa-cart-shopping"></i> Treviya
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="/product">Products</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/categories">Categories</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/offer">Offers</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/contact">Contact</a>
+                </li>
+
+                <li class="nav-item ms-3">
+
+                    <a href="/cart" class="btn btn-warning position-relative">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                        Cart
+
+                        <span id="cartCount"
+                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+
+                            0
+
+                        </span>
+
+                    </a>
+
+                </li>
+
+                <% if(user){ %>
+
+<li class="nav-item dropdown ms-3">
+
+    <a class="btn btn-warning dropdown-toggle"
+       href="#"
+       data-bs-toggle="dropdown">
+
+        <i class="fa-solid fa-user"></i>
+
+        <%= user.name %>
+
+    </a>
+
+    <ul class="dropdown-menu">
+
+        <li>
+            <a class="dropdown-item" href="/logout">
+                Logout
+            </a>
+        </li>
+
+    </ul>
+
+</li>
+
+<% } else { %>
+
+<li class="nav-item ms-3">
+
+    <a href="/login" class="btn btn-warning">
+
+        <i class="fa-solid fa-user"></i>
+
+        Login
+
+    </a>
+
+</li>
+
+<% } %>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <div class="container">
+
+        <h1>Our Products</h1>
+
+        <p>Browse our latest collection</p>
+
+    </div>
+
+</section>
+
+<!-- ================= SEARCH ================= -->
+
+<div class="container">
+
+    <div class="search-box">
+
+        <div class="input-group">
+
+            <span class="input-group-text">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </span>
+
+            <input
+                type="text"
+                id="searchInput"
+                class="form-control"
+                placeholder="Search products...">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= PRODUCTS ================= -->
+
+<section class="pb-5">
+
+<div class="container">
+
+<div class="row g-4" id="productContainer">
+    <div class="col-lg-3 col-md-6 product-item">
+<div class="card product-card">
+
+<img src="/images/mouse.jpg" alt="Mouse">
+
+<div class="card-body">
+
+<h5 class="product-name">Gaming Mouse</h5>
+
+<div class="rating">★★★★★</div>
+
+<h4 class="price">₹1,999</h4>
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-warning add-cart"
+data-name="Gaming Mouse"
+data-price="1999"
+data-image="/images/mouse.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+<button class="btn btn-primary buy-now"
+data-name="Gaming Mouse"
+data-price="1999"
+data-image="/images/mouse.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6 product-item">
+<div class="card product-card">
+
+<img src="/images/mobile2.jpg" alt="iPhone">
+
+<div class="card-body">
+
+<h5 class="product-name">iPhone 16</h5>
+
+<div class="rating">★★★★★</div>
+
+<h4 class="price">₹89,999</h4>
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-warning add-cart"
+data-name="iPhone 16"
+data-price="89999"
+data-image="/images/mobile2.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+<button class="btn btn-primary buy-now"
+data-name="iPhone 16"
+data-price="89999"
+data-image="/images/mobile2.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6 product-item">
+<div class="card product-card">
+
+<img src="/images/mobile3.jpg" alt="OnePlus">
+
+<div class="card-body">
+
+<h5 class="product-name">OnePlus 14</h5>
+
+<div class="rating">★★★★★</div>
+
+<h4 class="price">₹54,999</h4>
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-warning add-cart"
+data-name="OnePlus 14"
+data-price="54999"
+data-image="/images/mobile3.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+<button class="btn btn-primary buy-now"
+data-name="OnePlus 14"
+data-price="54999"
+data-image="/images/mobile3.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6 product-item">
+<div class="card product-card">
+
+<img src="/images/watch2.jpg" alt="Watch">
+
+<div class="card-body">
+
+<h5 class="product-name">Galaxy Watch</h5>
+
+<div class="rating">★★★★★</div>
+
+<h4 class="price">₹29,999</h4>
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-warning add-cart"
+data-name="Galaxy Watch"
+data-price="29999"
+data-image="/images/watch2.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+<button class="btn btn-primary buy-now"
+data-name="Galaxy Watch"
+data-price="29999"
+data-image="/images/watch2.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6 product-item">
+<div class="card product-card">
+
+<img src="/images/watch3.jpg" alt="Watch">
+
+<div class="card-body">
+
+<h5 class="product-name">Noise Smart Watch</h5>
+
+<div class="rating">★★★★★</div>
+
+<h4 class="price">₹4,999</h4>
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-warning add-cart"
+data-name="Noise Smart Watch"
+data-price="4999"
+data-image="/images/watch3.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+<button class="btn btn-primary buy-now"
+data-name="Noise Smart Watch"
+data-price="4999"
+data-image="/images/watch3.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6 product-item">
+<div class="card product-card">
+
+<img src="/images/watch3.jpg" alt="Watch">
+
+<div class="card-body">
+
+<h5 class="product-name">Noise Smart Watch</h5>
+
+<div class="rating">★★★★★</div>
+
+<h4 class="price">₹4,999</h4>
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-warning add-cart"
+data-name="Noise Smart Watch"
+data-price="4999"
+data-image="/images/watch3.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+<button class="btn btn-primary buy-now"
+data-name="Noise Smart Watch"
+data-price="4999"
+data-image="/images/watch3.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6 product-item">
+<div class="card product-card">
+
+<img src="/images/shoes2.jpg" alt="Shoes">
+
+<div class="card-body">
+
+<h5 class="product-name">Adidas Sneakers</h5>
+
+<div class="rating">★★★★★</div>
+
+<h4 class="price">₹3,999</h4>
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-warning add-cart"
+data-name="Adidas Sneakers"
+data-price="3999"
+data-image="/images/shoes2.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+<button class="btn btn-primary buy-now"
+data-name="Adidas Sneakers"
+data-price="3999"
+data-image="/images/shoes2.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<div class="col-lg-3 col-md-6 product-item">
+<div class="card product-card">
+
+<img src="/images/shoes3.jpg" alt="Shoes">
+
+<div class="card-body">
+
+<h5 class="product-name">Puma Sports Shoes</h5>
+
+<div class="rating">★★★★★</div>
+
+<h4 class="price">₹4,499</h4>
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-warning add-cart"
+data-name="Puma Sports Shoes"
+data-price="4499"
+data-image="/images/shoes3.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+<button class="btn btn-primary buy-now"
+data-name="Puma Sports Shoes"
+data-price="4499"
+data-image="/images/shoes3.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+
+    <div class="col-lg-3 col-md-6 product-item">
+<div class="card product-card">
+
+<img src="/images/keyboard.jpg" alt="Keyboard">
+
+<div class="card-body">
+
+<h5 class="product-name">Mechanical Keyboard</h5>
+
+<div class="rating">★★★★★</div>
+
+<h4 class="price">₹3,499</h4>
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-warning add-cart"
+data-name="Mechanical Keyboard"
+data-price="3499"
+data-image="/images/keyboard.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+Add to Cart
+
+</button>
+
+<button class="btn btn-primary buy-now"
+data-name="Mechanical Keyboard"
+data-price="3499"
+data-image="/images/keyboard.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+                                            <!-- Laptop -->
+
+<div class="col-lg-3 col-md-6 product-item">
+
+<div class="card product-card">
+
+<img src="/images/laptop.jpg" alt="Laptop">
+
+<div class="card-body">
+
+<h5 class="product-name">Gaming Laptop</h5>
+
+<div class="rating">
+★★★★★
+</div>
+
+<h4 class="price">₹59,999</h4>
+
+<div class="d-grid gap-2">
+
+<button
+class="btn btn-warning add-cart"
+data-name="Gaming Laptop"
+data-price="59999"
+data-image="/images/laptop.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+Add to Cart
+
+</button>
+
+<button
+class="btn btn-primary buy-now"
+data-name="Gaming Laptop"
+data-price="59999"
+data-image="/images/laptop.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+                                            <!-- Mobile -->
+
+<div class="col-lg-3 col-md-6 product-item">
+
+<div class="card product-card">
+
+<img src="/images/mobile.jpg" alt="Mobile">
+
+<div class="card-body">
+
+<h5 class="product-name">Mobile</h5>
+
+<div class="rating">
+★★★★★
+</div>
+
+<h4 class="price">₹29,999</h4>
+
+<div class="d-grid gap-2">
+
+<button
+class="btn btn-warning add-cart"
+
+data-name="Mobile"
+
+data-price="29999"
+
+data-image="/images/mobile.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+
+Add to Cart
+
+</button>
+
+<button
+class="btn btn-primary buy-now"
+
+data-name="Mobile"
+
+data-price="29999"
+
+data-image="/images/mobile.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+                                        <!-- Watch -->
+
+<div class="col-lg-3 col-md-6 product-item">
+
+<div class="card product-card">
+
+<img src="/images/watch.jpg" alt="Watch">
+
+<div class="card-body">
+
+<h5 class="product-name">Watch</h5>
+
+<div class="rating">
+★★★★★
+</div>
+
+<h4 class="price">₹4,999</h4>
+
+<div class="d-grid gap-2">
+
+<button
+class="btn btn-warning add-cart"
+
+data-name="Watch"
+
+data-price="4999"
+
+data-image="/images/watch.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+Add to Cart
+
+</button>
+
+<button
+class="btn btn-primary buy-now"
+
+data-name="Watch"
+
+data-price="4999"
+
+data-image="/images/watch.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+                                        <!-- Shoes -->
+
+<div class="col-lg-3 col-md-6 product-item">
+
+<div class="card product-card">
+
+<img src="/images/shoes.jpg" alt="Shoes">
+
+<div class="card-body">
+
+<h5 class="product-name">Shoes</h5>
+
+<div class="rating">
+★★★★★
+</div>
+
+<h4 class="price">₹2,999</h4>
+
+<div class="d-grid gap-2">
+
+<button class="btn btn-warning add-cart"
+
+data-name="Shoes"
+
+data-price="2999"
+
+data-image="/images/shoes.jpg">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+add to Cart
+
+</button>
+
+<button
+class="btn btn-primary buy-now"
+
+data-name="Shoes"
+
+data-price="2999"
+
+data-image="/images/shoes.jpg">
+
+Buy Now
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<p id="noResults"
+class="text-center text-danger fw-bold mt-5"
+style="display:none;">
+
+No products found.
+
+</p>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- SEARCH SCRIPT -->
+
+<script>
+
+// ================= SEARCH =================
+
+const searchInput = document.getElementById("searchInput");
+const products = document.querySelectorAll(".product-item");
+const noResults = document.getElementById("noResults");
+
+searchInput.addEventListener("keyup", function(){
+
+    const filter = this.value.toLowerCase();
+
+    let found = false;
+
+    products.forEach(function(product){
+
+        const name = product.querySelector(".product-name").textContent.toLowerCase();
+
+        if(name.includes(filter)){
+
+            product.style.display = "";
+
+            found = true;
+
+        }else{
+
+            product.style.display = "none";
+
+        }
+
+    });
+
+    noResults.style.display = found ? "none" : "block";
+
+});
+
+
+// ================= CART =================
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function updateCartBadge(){
+
+    const badge = document.getElementById("cartCount");
+
+    if(!badge) return;
+
+    let count = 0;
+
+    cart.forEach(item => count += item.quantity);
+
+    badge.textContent = count;
+
+}
+
+updateCartBadge();
+
+document.querySelectorAll(".add-cart").forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+        const image = button.dataset.image;
+
+        const existing = cart.find(item => item.name === name);
+
+        if(existing){
+
+            existing.quantity++;
+
+        }else{
+
+            cart.push({
+
+                name:name,
+                price:price,
+                image:image,
+                quantity:1
+
+            });
+
+        }
+
+        localStorage.setItem("cart",JSON.stringify(cart));
+
+        updateCartBadge();
+
+    });
+
+});
+
+// ================= BUY NOW =================
+
+document.querySelectorAll(".buy-now").forEach(button => {
+
+    button.addEventListener("click", function(){
+
+        const name = this.dataset.name;
+        const price = Number(this.dataset.price);
+        const image = this.dataset.image;
+
+
+        let buyProduct = {
+
+            name: name,
+            price: price,
+            image: image,
+            quantity: 1
+
+        };
+
+
+        // Store selected product
+        localStorage.setItem(
+            "buyNowProduct",
+            JSON.stringify(buyProduct)
+        );
+
+
+        // Go to checkout page
+        window.location.href = "/checkout";
+
+    });
+
+});
+</script>
+
+</body>
+
+</html>
