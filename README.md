@@ -1,35 +1,72 @@
 # E-Commerce Website
 
-**A modern online shopping platform designed to provide a simple and convenient shopping experience.**
+**A modern and responsive online shopping platform designed to deliver a simple, convenient, and user-friendly shopping experience.**
+
+---
 
 ## About the Project
 
-This project is an E-Commerce Website developed to provide users with an online platform to explore products and enjoy a convenient shopping experience.
+The E-Commerce Website is a web-based shopping platform that allows users to explore products, browse different categories, and interact with an organized online shopping interface.
 
-The website focuses on a user-friendly interface, organized product presentation, and interactive shopping functionalities.
+The project focuses on creating a visually appealing and responsive website with easy navigation and essential shopping functionalities.
+
+---
 
 ## Technologies Used
 
-- **Frontend:** HTML5, CSS3, JavaScript
-- **Version Control:** Git and GitHub
+| Category | Technologies |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Version Control | Git, GitHub |
+| Development Environment | Visual Studio Code |
 
-## Features
+---
+
+## Website Preview & Features
+
+### 1. Homepage & Website Interface
+
+A responsive homepage designed to provide users with an engaging introduction to the shopping platform.
+
+<img width="100%" alt="E-Commerce Homepage" src="https://github.com/user-attachments/assets/edddfd00-8b87-46ef-8f78-53b8d4d247f8" />
+
+### 2. Product Browsing
+
+Explore the available products through an organized and interactive product display.
+
+<img width="100%" alt="Product Browsing" src="https://github.com/user-attachments/assets/a57a51ed-2e44-4be6-9508-a87ca46305ba" />
+
+### 3. Product Categories
+
+Browse products through different categories for easier product discovery.
+
+<img width="100%" alt="Product Categories" src="https://github.com/user-attachments/assets/978df357-6473-44ad-afb1-66ed0e69d2ed" />
+
+### 4. Navigation Interface
+
+Interactive navigation that helps users move between different sections of the website.
+
+<img width="100%" alt="Website Navigation" src="https://github.com/user-attachments/assets/884967ff-e42a-461c-8be9-55383f49c3d4" />
+
+### 5. Shopping Cart
+
+A shopping cart interface for viewing and managing selected products.
+
+<img width="100%" alt="Shopping Cart" src="https://github.com/user-attachments/assets/7c990c74-b627-4bb3-a082-a0950cbb552b" />
+
+---
+
+## Key Features
 
 - Responsive website interface
-- <img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/edddfd00-8b87-46ef-8f78-53b8d4d247f8" />
-
 - Product browsing and display
-- <img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/a57a51ed-2e44-4be6-9508-a87ca46305ba" />
-
 - Organized product categories
-- <img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/978df357-6473-44ad-afb1-66ed0e69d2ed" />
+- Interactive website navigation
+- User-friendly interface
+- Shopping cart functionality
+- Product information and presentation
 
-- Interactive navigation
-- <img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/884967ff-e42a-461c-8be9-55383f49c3d4" />
-
-- User-friendly design
-- Shopping cart functionality *(if implemented)*
-- Product details and information *(if implemented)*
+---
 
 ## Project Structure
 
@@ -41,15 +78,24 @@ E-commerce_website/
 ├── js/
 ├── images/
 ├── assets/
+│
 ├── README.md
 └── .gitignore
 ```
 
-*Note: The folder structure above is a suggested layout. Update it to match your actual project.*
+*Note: Update the structure above if your actual project uses different file or folder names.*
+
+---
 
 ## Getting Started
 
-Follow these steps to run the project locally.
+Follow these instructions to download and run the project locally.
+
+### Prerequisites
+
+- Visual Studio Code
+- Modern web browser
+- Git
 
 ### 1. Clone the Repository
 
@@ -57,7 +103,7 @@ Follow these steps to run the project locally.
 git clone https://github.com/saravana132007/E-commerce_website.git
 ```
 
-### 2. Navigate to the Project Folder
+### 2. Navigate to the Project Directory
 
 ```bash
 cd E-commerce_website
@@ -65,23 +111,29 @@ cd E-commerce_website
 
 ### 3. Open the Project
 
-Open the project folder in Visual Studio Code.
+Open the downloaded project folder in Visual Studio Code.
 
 ### 4. Run the Website
 
-Open `index.html` in your browser or use the Live Server extension in VS Code.
+Open `index.html` directly in your browser or use the **Live Server** extension in Visual Studio Code.
 
-## Future Improvements
+---
 
-- Enhanced product filtering and search
-- Improved shopping cart experience
+## Future Enhancements
+
+- Advanced product search and filtering
+- Improved shopping cart functionality
 - Additional product categories
-- Better responsive layouts
+- Enhanced responsive design
 - Improved user experience and interface
+
+---
 
 ## Author
 
 **Saravana Raj**
+
+---
 
 ## License
 
@@ -89,4 +141,4 @@ This project is available for educational and development purposes.
 
 ---
 
-**E-Commerce Website – Simple. Convenient. Online Shopping.**
+**E-Commerce Website | Explore. Shop. Experience.**
